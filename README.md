@@ -1,22 +1,42 @@
-# Ecommerce Churn Analysis
+# E-Commerce Sales & Customer Churn Analysis
 
-This project generates sample ecommerce data, cleans it, and runs SQL analyses for revenue trends, customer churn, delivery delays, returns, and category performance.
+## Project Overview
+This project focuses on analyzing E-Commerce business data to understand sales performance, customer purchasing behavior, and customer churn patterns.
 
-## Run locally
+The goal is to transform raw business data into meaningful insights that help businesses improve sales, understand customer retention, and make data-driven decisions.
 
-Use Python 3.11 or later:
+## Objectives
+- Analyze overall E-Commerce sales performance.
+- Identify customer purchasing patterns.
+- Analyze customer churn behavior.
+- Identify important business trends.
+- Generate actionable business insights.
+- Develop an interactive Power BI dashboard.
 
-```bash
-python -m pip install -r requirements.txt
-python 01_generate_data.py
-python 02_data_cleaning.py
-python 03_sql_analysis.py
-```
+## Tools & Technologies
+- Python – Data Generation and Data Cleaning
+- SQL / MySQL – Business Data Analysis
+- Excel – Data Exploration
+- Power BI – Interactive Dashboard and Visualization
 
-The generated CSV files and SQLite database are saved in `DATA/`. The SQL queries are written to `ecommerce_business_queries.sql`.
+## Project Workflow
+1. Data Generation
+2. Data Cleaning and Preprocessing
+3. SQL Business Analysis
+4. Customer Churn Analysis
+5. Sales Performance Analysis
+6. Power BI Dashboard Development
+7. Business Insights and Recommendations
 
-## Run on GitHub
+## Key Business Areas
+- Sales Performance
+- Revenue Analysis
+- Customer Behavior
+- Customer Retention
+- Customer Churn
+- Business Performance
 
-The **Run ecommerce analysis** GitHub Actions workflow runs automatically on each push. To run it on demand, open the repository's **Actions** tab, select the workflow, and choose **Run workflow**.
+## Project Outcome
+This project demonstrates an end-to-end data analytics workflow, from raw data processing to business analysis and dashboard development.
 
-After a successful run, download `ecommerce-analysis-output` from the workflow run's **Artifacts** section. Artifacts are retained for 14 days.
+It showcases practical skills required for a Data Analyst role.

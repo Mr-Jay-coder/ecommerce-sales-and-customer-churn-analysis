@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ecommerce Churn Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">EC</div>
+      <div>
+        <strong>CommerceIQ</strong>
+        <span>Analytics</span>
+      </div>
+    </div>
+    <nav>
+      <a class="active" href="#"><span class="nav-icon">▦</span> Overview</a>
+      <a href="#categories"><span class="nav-icon">◫</span> Categories</a>
+      <a href="#cities"><span class="nav-icon">⌖</span> Cities</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">DASHBOARD</p>
+        <h1>Ecommerce Performance</h1>
+      </div>
+      <div class="header-actions">
+        <span class="status"><i></i> Live data</span>
+        <button id="downloadCsv" type="button">Export CSV</button>
+      </div>
+    </header>
+
+    <section class="filters" aria-label="Dashboard filters">
+      <label>Month
+        <select id="monthFilter"><option value="All">All months</option></select>
+      </label>
+      <label>Category
+        <select id="categoryFilter"><option value="All">All categories</option></select>
+      </label>
+      <label>City
+        <select id="cityFilter"><option value="All">All cities</option></select>
+      </label>
+      <button id="resetFilters" type="button">Reset filters</button>
+    </section>
+
+    <section class="kpis" aria-label="Key metrics">
+      <article>
+        <div class="kpi-head"><span>NET REVENUE</span><b class="green">↑</b></div>
+        <strong id="revenueKpi">—</strong>
+        <small id="revenueSub">Across all orders</small>
+      </article>
+      <article>
+        <div class="kpi-head"><span>TOTAL ORDERS</span><b class="blue">#</b></div>
+        <strong id="ordersKpi">—</strong>
+        <small id="ordersSub">Active period</small>
+      </article>
+      <article>
+        <div class="kpi-head"><span>AVG. ORDER VALUE</span><b class="purple">₹</b></div>
+        <strong id="aovKpi">—</strong>
+        <small>Revenue per order</small>
+      </article>
+      <article>
+        <div class="kpi-head"><span>RETURN RATE</span><b class="orange">↩</b></div>
+        <strong id="returnKpi">—</strong>
+        <small id="returnSub">Returned orders</small>
+      </article>
+    </section>
+
+    <section class="grid-main">
+      <article class="card chart-card">
+        <div class="card-header">
+          <div><p>Revenue trend</p><h2>Monthly net revenue</h2></div>
+        </div>
+        <div id="revenueChart" class="chart" aria-label="Monthly revenue chart"></div>
+      </article>
+      <article class="card" id="categories">
+        <div class="card-header">
+          <div><p>Category mix</p><h2>Revenue by category</h2></div>
+        </div>
+        <div id="categoryChart" class="category-chart"></div>
+      </article>
+    </section>
+
+    <section class="grid-bottom" id="cities">
+      <article class="card">
+        <div class="card-header">
+          <div><p>Operations</p><h2>City performance</h2></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>City</th><th>Orders</th><th>Revenue</th><th>Delay rate</th><th>Return rate</th></tr></thead>
+            <tbody id="cityTable"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="card return-card">
+        <div class="card-header">
+          <div><p>Returns</p><h2>Order outcome</h2></div>
+        </div>
+        <div class="return-content">
+          <div id="returnDonut" class="donut"></div>
+          <div class="legend">
+            <div><i class="dot returned"></i><span>Returned</span><strong id="returnedCount">—</strong></div>
+            <div><i class="dot kept"></i><span>Not returned</span><strong id="keptCount">—</strong></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="loading" class="loading">Loading ecommerce data…</div>
+  <script src="app.js"></script>
+</body>
+</html>
